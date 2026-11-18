@@ -36,6 +36,12 @@ import { Icon } from "./icon";
  * dims and stops taking input, but the action beside it stays at full strength,
  * because that is the part that is still working.
  *
+ * `stretched` is the strip handing itself to the action: the settings close
+ * sideways and the action grows across the whole strip, which is how Create link
+ * becomes the place the link sits. The action is pushed right by an auto margin
+ * and grows by its flex factor, which animates, so it grows from where it stands
+ * rather than jumping to the left edge.
+ *
  * `density="touch"` gives both settings a finger-sized target without giving them
  * any more voice: padding grows, type does not, and a negative margin keeps the
  * strip at the height it has on a desk.
@@ -68,6 +74,13 @@ const SETTINGS: Record<Density, string> = {
  * is the desk half undoing it. */
 const AT_DESK = "md:px-3 md:py-1.5 md:text-[11.5px]";
 
+/* How the settings close when the strip is stretched: both ways at once, because
+ * at a desk they sit beside the action and on a phone they stack above it. */
+const SHUT = {
+  open: "grid-cols-[1fr] grid-rows-[1fr]",
+  shut: "grid-cols-[0fr] grid-rows-[0fr]",
+};
+
 /** Which way the spent affordance goes, which is the way the strip runs. */
 const SPEND: Record<Density, CollapseAxis> = {
   default: "inline",
@@ -82,6 +95,7 @@ export function OptionsRow({
   addPasswordRef,
   action,
   quiet = false,
+  stretched = false,
   density = "default",
   className,
 }: {
@@ -96,45 +110,72 @@ export function OptionsRow({
   addPasswordRef?: Ref<HTMLButtonElement> | undefined;
   action?: ReactNode;
   quiet?: boolean;
+  stretched?: boolean;
   density?: Density;
   className?: string;
 }) {
   return (
     <div
       className={cn(
-        "flex items-center justify-between gap-4 border-hairline border-t bg-surface-sunken px-3.5 py-2.5",
+        "flex items-center border-t bg-surface-sunken transition-[padding,border-color,column-gap] duration-[var(--duration-stretch)] ease-[var(--ease-out-quick)] motion-reduce:transition-none",
+        stretched
+          ? "gap-0 border-transparent p-0"
+          : "gap-4 border-hairline px-3.5 py-2.5",
         className
       )}
     >
+      {/* Closed by hand rather than by Collapse, because Collapse clips what it
+       * holds even while it is open, and the expiry menu hangs out of this strip.
+       * It clips only once it is closing, behind a fade that has already begun. */}
       <div
         className={cn(
-          "flex gap-1 transition-opacity duration-[var(--duration-quick)] motion-reduce:transition-none",
-          quiet && "pointer-events-none opacity-40",
-          SETTINGS[density]
+          "grid min-w-0 transition-[grid-template-columns,grid-template-rows] duration-[var(--duration-stretch)] motion-reduce:transition-none",
+          stretched ? SHUT.shut : SHUT.open
         )}
       >
-        {expiry}
-        {/* enter={false}: on a screen that loads with no password set, the button
-         * was always there and has no arrival to explain. The slot spends itself in
-         * whichever direction this strip runs, so a stacked one loses a line rather
-         * than emptying one. */}
-        <Collapse axis={SPEND[density]} enter={false} open={!passwordSet}>
-          <Button
-            className={cn(
-              "gap-1.5 whitespace-nowrap",
-              density === "responsive" && AT_DESK
-            )}
-            onClick={onAddPassword}
-            ref={addPasswordRef}
-            size={density === "default" ? "sm" : "tap"}
-            variant="ghost"
-          >
-            <Icon name="lock" size={12} />
-            Ask for a password
-          </Button>
-        </Collapse>
+        <div
+          className={cn(
+            "flex min-h-0 min-w-0 gap-1 transition-opacity motion-reduce:transition-none",
+            stretched
+              ? "overflow-hidden opacity-0 duration-[var(--duration-instant)]"
+              : "opacity-100 delay-[var(--duration-quick)] duration-[var(--duration-quick)]",
+            quiet && "pointer-events-none opacity-40",
+            SETTINGS[density]
+          )}
+          inert={stretched}
+        >
+          {expiry}
+          {/* enter={false}: on a screen that loads with no password set, the button
+           * was always there and has no arrival to explain. The slot spends itself in
+           * whichever direction this strip runs, so a stacked one loses a line rather
+           * than emptying one. */}
+          <Collapse axis={SPEND[density]} enter={false} open={!passwordSet}>
+            <Button
+              className={cn(
+                "gap-1.5 whitespace-nowrap",
+                density === "responsive" && AT_DESK
+              )}
+              onClick={onAddPassword}
+              ref={addPasswordRef}
+              size={density === "default" ? "sm" : "tap"}
+              variant="ghost"
+            >
+              <Icon name="lock" size={12} />
+              Ask for a password
+            </Button>
+          </Collapse>
+        </div>
       </div>
-      {action}
+      <div
+        className={cn(
+          "ml-auto flex min-w-0 basis-auto justify-end transition-[flex-grow] duration-[var(--duration-stretch)] motion-reduce:transition-none",
+          stretched
+            ? "grow ease-[var(--ease-out-quick)]"
+            : "grow-0 ease-[var(--ease-in-out-soft)]"
+        )}
+      >
+        {action}
+      </div>
     </div>
   );
 }
