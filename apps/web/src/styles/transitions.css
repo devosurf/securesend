@@ -106,6 +106,66 @@ html:active-view-transition-type(burn)::view-transition-new(root) {
   animation-delay: 120ms;
 }
 
+/* --- stretch -------------------------------------------------------------
+ * Create link becoming the link. The action stretches across the composer and
+ * fills while the browser encrypts, so the wait is drawn as the thing it is,
+ * and the link is then drawn in where the action was, left to right, the way
+ * it reads.
+ */
+.ss-stretch-fill {
+  transform-origin: left;
+  animation: ss-fill var(--duration-lock) var(--ease-in-out-soft, ease) both;
+}
+
+/* What the sender wrote, sinking toward the action it is going into. */
+.ss-stretch-sink {
+  transition-timing-function: var(--ease-in-out-soft, ease);
+  transition-duration: var(--duration-stretch);
+  transition-property: translate, opacity, filter;
+}
+
+/* The link's whole surface, so the filled action is wiped away under it rather
+ * than vanishing first. It opens to the link's height as it goes. */
+.ss-stretch-draw {
+  animation:
+    ss-draw var(--duration-uncover) var(--ease-out-quick, ease) 80ms both,
+    ss-open var(--duration-settle) var(--ease-out-quick, ease) both;
+}
+
+/* Copy link arriving where Create link was, once the wipe has passed it. */
+.ss-stretch-pop {
+  animation: ss-pop var(--duration-settle) var(--ease-out-quick, ease) 200ms
+    both;
+}
+
+@keyframes ss-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes ss-open {
+  from {
+    grid-template-rows: 0fr;
+  }
+}
+
+@keyframes ss-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes ss-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
 @keyframes ss-fade-in {
   from {
     opacity: 0;
@@ -153,6 +213,10 @@ html:active-view-transition-type(burn)::view-transition-new(root) {
 /* Under reduced motion every walk collapses to a plain, short crossfade, and
  * the in-place moves stop moving with it. */
 @media (prefers-reduced-motion: reduce) {
+  .ss-stretch-sink {
+    transition-property: none;
+  }
+
   ::view-transition-old(root),
   ::view-transition-new(root) {
     animation-duration: 1ms !important;
@@ -163,7 +227,10 @@ html:active-view-transition-type(burn)::view-transition-new(root) {
   .ss-advance-out,
   .ss-reveal-in,
   .ss-burn-out,
-  .ss-burn-in {
+  .ss-burn-in,
+  .ss-stretch-fill,
+  .ss-stretch-draw,
+  .ss-stretch-pop {
     animation-duration: 1ms !important;
     animation-delay: 0ms !important;
   }

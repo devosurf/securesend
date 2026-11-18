@@ -108,6 +108,9 @@
   --duration-quick: 150ms; /* focus rings, borders, small state changes */
   --duration-settle: 260ms; /* things arriving or leaving in place */
   --duration-walk: 320ms; /* screen-to-screen */
+  --duration-stretch: 460ms; /* the action stretching across the composer, and back */
+  --duration-lock: 600ms; /* the action filling while the browser encrypts */
+  --duration-uncover: 420ms; /* the link drawn in over the filled action */
 
   /* The accent focus ring, used identically by every focusable surface. */
   --ring-accent: 0 0 0 3px rgb(45 212 191 / 0.14);
