@@ -13,9 +13,11 @@ import { CONTEXT, clipboard, seal } from "./instance";
  * Three of the moves matter enough to name, and each one is asserted where the
  * product actually plays it:
  *
- *   locking   the envelope going quiet while the browser encrypts. A fade, not a
- *             spinner, because the one moment the product's promise is visible
- *             should look like the promise being kept.
+ *   stretch   Create link becoming the link. The action stretches across the
+ *             composer, what the sender wrote sinks into it, it fills for 600ms
+ *             while the browser encrypts, and the link is drawn across it over
+ *             420ms. A fill, not a spinner, because the one moment the product's
+ *             promise is visible should look like the promise being kept.
  *   reveal    the uncover, 520ms, the slowest thing in the product on purpose.
  *   burn      something gone, with nothing eager replacing it: the dissolve, and the
  *             arrival held 120ms behind it so finality reads as stillness.
@@ -25,12 +27,15 @@ import { CONTEXT, clipboard, seal } from "./instance";
  * A screenshot diff would be a test of this machine's font rendering.
  */
 
-/** The scale every move above is timed from, in milliseconds. tokens.css, and the
- * canvas's, which hold the same four numbers. */
+/** The scale every move above is timed from, in milliseconds, and the three the
+ * stretch adds to it. tokens.css, and the canvas's, which hold the same numbers. */
 const DURATIONS = {
   "--duration-instant": 90,
+  "--duration-lock": 600,
   "--duration-quick": 150,
   "--duration-settle": 260,
+  "--duration-stretch": 460,
+  "--duration-uncover": 420,
   "--duration-walk": 320,
 } as const;
 
@@ -72,12 +77,11 @@ async function durationOn(page: Page, name: string): Promise<number> {
 }
 
 /**
- * The wrapper holding every part the sender owns, which is the thing that fades
- * while the browser encrypts. It is the one element in the envelope that fades and
- * the only one with the note inside it.
+ * The wrapper holding every part the sender owns, which is the thing that sinks
+ * into the action once it is pressed.
  */
 function ownedParts(page: Page) {
-  return page.locator("div.transition-opacity:has(textarea)");
+  return page.locator(".ss-stretch-sink");
 }
 
 /** A sealed envelope, sent, opened once, and left one wrong password in. */
@@ -109,10 +113,11 @@ test("the durations every move is timed from are the design's", async ({
   expect(Object.fromEntries(measured)).toEqual(DURATIONS);
 });
 
-test("the envelope goes quiet while the browser encrypts", async ({ page }) => {
+test("the action stretches into the link while the browser encrypts", async ({
+  page,
+}) => {
   /* With a password, because deriving a key from one is deliberately slow: it is
-   * the longest this state is ever on screen and the only reason it is worth
-   * showing at all. */
+   * the longest this state is ever on screen. */
   await page.goto("/");
   await page.getByPlaceholder("Paste the secret you need to send").fill(NOTE);
   await page.getByRole("button", { name: "Ask for a password" }).click();
@@ -122,31 +127,47 @@ test("the envelope goes quiet while the browser encrypts", async ({ page }) => {
 
   const parts = ownedParts(page);
   await expect(parts).toHaveCSS("opacity", "1");
-  await expect(parts).toHaveCSS("transition-duration", "0.15s");
+  await expect(parts).toHaveCSS("transition-duration", "0.46s");
+  await expect(parts).toHaveCSS("transition-timing-function", IN_OUT_SOFT);
 
   await page.getByRole("button", { name: "Create link" }).click();
 
-  /* Half lit, and the control saying what it is doing rather than spinning. */
-  await expect(parts).toHaveCSS("opacity", "0.5");
+  /* Gone into the action, and the action saying what it is doing rather than
+   * spinning while it fills. */
+  await expect(parts).toHaveCSS("opacity", "0");
   await expect(page.getByRole("button", { name: "Locking…" })).toHaveAttribute(
     "aria-busy",
     "true"
   );
+  /* Visible, because the phone's bar carries the same move and is in the document
+   * at a desk too, hidden. */
+  await expect(
+    page.locator(".ss-stretch-fill").filter({ visible: true })
+  ).toHaveCSS("animation-duration", "0.6s");
 
   await expect(
     page.getByRole("heading", { name: "Your link is ready." })
   ).toBeVisible();
+
+  /* Drawn across the filled action as it opens to the link's height. */
+  const drawn = page.locator(".ss-stretch-draw").filter({ visible: true });
+  await expect(drawn).toHaveCSS("animation-duration", "0.42s, 0.26s");
+  await expect(drawn).toHaveCSS(
+    "animation-timing-function",
+    `${OUT_QUICK}, ${OUT_QUICK}`
+  );
 });
 
-test("the receipt arrives on the advance, in place", async ({ page }) => {
+test("the news under the headline arrives on the advance, in place", async ({
+  page,
+}) => {
   await seal(page, { note: NOTE });
 
   /* The same job one step on, so it is an advance: the same keyframes and the same
    * 320ms the walk half uses, played in place because this step happens inside one
-   * screen rather than across a navigation. */
+   * screen. */
   const arriving = page.locator(".ss-advance-in");
   await expect(arriving).toHaveCSS("animation-duration", "0.32s");
-  await expect(arriving).toHaveCSS("animation-timing-function", OUT_QUICK);
 });
 
 test("the secret uncovers over 520ms, and a wrong password burns instead", async ({
@@ -228,8 +249,9 @@ test("every move collapses when the reader has asked for less", async ({
   await page.goto("/");
   await page.getByPlaceholder("Paste the secret you need to send").fill(NOTE);
 
-  /* The dim stops being a transition rather than becoming a faster one, which is what
-   * motion-reduce:transition-none means at every other fade in the interface too. */
+  /* The sink stops being a transition rather than becoming a faster one, which is
+   * what motion-reduce:transition-none means at every other fade in the interface
+   * too. */
   await expect(ownedParts(page)).toHaveCSS("transition-property", "none");
 
   await page.getByRole("button", { name: "Create link" }).click();
@@ -241,6 +263,9 @@ test("every move collapses when the reader has asked for less", async ({
     "animation-duration",
     COLLAPSED
   );
+  await expect(
+    page.locator(".ss-stretch-draw").filter({ visible: true })
+  ).toHaveCSS("animation-duration", COLLAPSED);
 
   const link = await clipboard(page);
 

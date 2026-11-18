@@ -1,4 +1,4 @@
-import { type ReactNode, useRef } from "react";
+import { type ReactNode, useEffect, useRef } from "react";
 import { useAtDesk } from "../lib/lane";
 import { spokenSize } from "../lib/sizes";
 import { inAbout } from "../lib/timing";
@@ -10,10 +10,13 @@ import { SecretArea, TextInput } from "../ui/field";
 import { FieldRow } from "../ui/field-row";
 import { FileRow } from "../ui/file-row";
 import { Icon } from "../ui/icon";
+import { LinkSpecimen } from "../ui/link-specimen";
 import { OptionsRow } from "../ui/options-row";
 import { Panel } from "../ui/panel";
 import { SwapLabel, SwapRow } from "../ui/swap-row";
-import { useComposing } from "./composing";
+import { TakeButton } from "../ui/take-button";
+import { useWatching } from "../watch/watching";
+import { useComposing, useLastLink } from "./composing";
 import type { SendProblem } from "./seal-and-send";
 
 /* The two things the one action says, measured together. Locking… is a third
@@ -46,6 +49,12 @@ const LOCKING = "Locking…";
  * The action is here at a desk and absent on a phone, where the thing that sends
  * the secret is pinned in the bar within thumb reach. The strip keeps only the
  * settings that ride along with it.
+ *
+ * Pressing it is the one move this surface is built around: the action stretches
+ * across the panel and fills while the browser encrypts, what the sender wrote
+ * sinks into it as the field closes, and when it is full it is the place the link
+ * sits, with Copy link where Create link was. Send another runs it backwards. So
+ * the link is never a new screen; it is what the composer became.
  */
 
 /*
@@ -291,6 +300,103 @@ function Affordances() {
   );
 }
 
+/*
+ * The action, and the place the link sits once it has been made.
+ *
+ * Both are in one grid cell. The button is there until the link arrives and then
+ * fades out under it; the link opens over it, so the strip grows from the button's
+ * height to the link's without anything above it moving twice. At a desk the copy
+ * control stands exactly where Create link stood. On a phone the action lives in
+ * the bar, so this cell holds only the link, and the bar's own share is the copy.
+ *
+ * Once the link is dead it stays, struck through, so the sender can see which one
+ * went, and the control beside it is the only thing left to do: Send another.
+ */
+function Slab({ primary }: { primary: string }) {
+  const { canSend, copied, copyLink, locking, send, sendAnother, stage } =
+    useComposing();
+  const { statusOf } = useWatching();
+  const atDesk = useAtDesk();
+  const link = useLastLink();
+  const copy = useRef<HTMLButtonElement>(null);
+
+  const sent = stage === "sent" && link !== null;
+  const dead = sent && (statusOf(link.id)?.status ?? "sealed") !== "sealed";
+
+  /* The field that held the focus has just closed, so the focus goes to the next
+   * thing the sender does rather than to the top of the document. */
+  useEffect(() => {
+    if (sent) {
+      copy.current?.focus({ preventScroll: true });
+    }
+  }, [sent]);
+
+  return (
+    <div className="grid w-full">
+      {/* It stays, filled, until the link has been drawn across it. */}
+      <div
+        className={cn(
+          "col-start-1 row-start-1 flex transition-opacity duration-[var(--duration-quick)] motion-reduce:transition-none",
+          sent ? "pointer-events-none opacity-0 delay-[500ms]" : "opacity-100"
+        )}
+        inert={sent}
+      >
+        <Button
+          busy={locking || sent}
+          className="relative hidden w-full overflow-hidden md:inline-flex"
+          disabled={!canSend}
+          onClick={send}
+        >
+          {locking || sent ? (
+            <span
+              aria-hidden="true"
+              className="ss-stretch-fill absolute inset-0 bg-accent-hover"
+            />
+          ) : null}
+          <span className="relative">
+            <SwapLabel
+              readings={[primary, LOCKING]}
+              said={locking || sent ? LOCKING : primary}
+            />
+          </span>
+        </Button>
+      </div>
+
+      {/* Zero wide and at least the cell's width, so the link never sizes the
+       * button it is drawn over. On a phone the link is drawn into the bar
+       * instead, under the thumb. */}
+      {sent && atDesk ? (
+        <div className="ss-stretch-draw col-start-1 row-start-1 grid w-0 min-w-full grid-rows-[1fr] bg-surface">
+          <div className="flex min-h-0 items-center justify-between gap-4 overflow-hidden py-5 pr-3 pl-5">
+            <LinkSpecimen
+              className="flex-1 [&_p]:text-[16px] [&_p]:leading-[1.45]"
+              tone={dead ? "gone" : "keyed"}
+              value={link.shown}
+            />
+            <div className="ss-stretch-pop shrink-0">
+              {dead ? (
+                <Button onClick={sendAnother} size="sm" variant="secondary">
+                  Send another
+                </Button>
+              ) : (
+                <TakeButton
+                  done={copied}
+                  doneLabel="Copied"
+                  icon="copy"
+                  label="Copy link"
+                  onTake={copyLink}
+                  ref={copy}
+                  size="sm"
+                />
+              )}
+            </div>
+          </div>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
 export function Envelope() {
   const atDesk = useAtDesk();
   const {
@@ -298,7 +404,6 @@ export function Envelope() {
     affordances,
     armed,
     attach,
-    canSend,
     expiry,
     fields,
     files,
@@ -312,13 +417,22 @@ export function Envelope() {
     removeFile,
     removePair,
     seal,
-    send,
     setExpiry,
     setNote,
     setPairPassword,
     setUsername,
     slack,
+    stage,
   } = useComposing();
+  const { statusOf } = useWatching();
+  const link = useLastLink();
+
+  /* From the press until Send another lets go, the panel is the action's. */
+  const held = locking || stage === "sent";
+  const live =
+    stage === "sent" &&
+    link !== null &&
+    (statusOf(link.id)?.status ?? "sealed") === "sealed";
 
   const layout = atDesk ? "row" : "stacked";
   const density = atDesk ? "default" : "touch";
@@ -334,130 +448,138 @@ export function Envelope() {
 
   return (
     <div className="w-full max-w-[620px] md:mt-10">
-      <Panel armed={armed} className="overflow-hidden" focused={focused}>
-        {/* Everything the sender owns dims together while the browser encrypts:
-         * they are no longer theirs to edit. */}
-        <div
-          className={cn(
-            "transition-opacity duration-[var(--duration-quick)] motion-reduce:transition-none",
-            locking && "pointer-events-none opacity-50"
-          )}
-        >
-          <DropZone armed={armed}>
-            {/* The caret is already here when the sender arrives from Slack, and
-             * nowhere else. They pressed Enter in a channel a few seconds ago to
-             * open this window, so landing anywhere but the field spends the one
-             * move the whole integration exists to save. On the homepage the same
-             * autofocus would be wrong: a stranger reading it has not begun, and
-             * a phone would answer with a keyboard nobody asked for. */}
-            <SecretArea
-              autoFocus={slack !== null}
-              className="min-h-[132px] px-5 pt-4 pb-3 md:min-h-[158px] md:pt-5 md:pb-2"
-              onBlur={onBlur}
-              onChange={(event) => setNote(event.target.value)}
-              onFocus={onFocus}
-              onKeyDown={onNoteKey}
-              placeholder="Paste the secret you need to send"
-              rows={noteRows(note)}
-              value={note}
-            />
-          </DropZone>
-
-          {/* Stacked at 390: a 92px label column leaves a mono input about
-           * nineteen characters wide, and the sender's one job on these two lines
-           * is checking that what they pasted is what they meant. */}
-          <Collapse open={pairOpen}>
-            <FieldRow
-              className="border-hairline border-t"
-              density={density}
-              inputRef={fields.username}
-              label="username"
-              layout={layout}
-              onBlur={onBlur}
-              onChange={setUsername}
-              onFocus={onFocus}
-              onRemove={removePair}
-              placeholder="Paste the username"
-              value={pair === null ? "" : pair.username}
-            />
-            <FieldRow
-              className="border-hairline border-t"
-              density={density}
-              label="password"
-              layout={layout}
-              onBlur={onBlur}
-              onChange={setPairPassword}
-              onFocus={onFocus}
-              onRemove={removePair}
-              placeholder="Paste the password"
-              value={pair === null ? "" : pair.password}
-            />
-          </Collapse>
-
-          {/* Under the parts the sender typed, in the order they attached them,
-           * which is the order the envelope numbers them in. */}
-          {files.map((file) => (
-            <Collapse key={file.id} open={file.open}>
-              <FileRow
-                className="border-hairline border-t"
-                density={density}
-                layout={layout}
-                meta={spokenSize(file.size)}
-                name={file.name}
-                onRemove={() => removeFile(file.id)}
-              />
-            </Collapse>
-          ))}
-
-          <Affordances />
-
-          <Collapse open={sealOpen}>
-            <SealRow />
-          </Collapse>
-        </div>
-
-        <OptionsRow
-          action={
-            <Button
-              busy={locking}
-              className="hidden md:inline-flex"
-              disabled={!canSend}
-              onClick={send}
-            >
-              <SwapLabel
-                readings={[primary, LOCKING]}
-                said={locking ? LOCKING : primary}
-              />
-            </Button>
-          }
-          addPasswordRef={affordances.seal}
-          density="responsive"
-          expiry={
-            <ExpiryPicker
-              density="responsive"
-              onChange={setExpiry}
-              value={expiry}
-            />
-          }
-          onAddPassword={addSeal}
-          passwordSet={seal !== null}
-          quiet={locking}
-        />
-      </Panel>
-
-      {/* These go quiet with the panel rather than leaving while it works.
-       *
-       * They are what the sender owns, so they dim on the same fade the panel's own
-       * body does, and they dim rather than collapsing because collapsing is a
-       * height: a paragraph closing on the press would take 40 pixels out of the
-       * page in the same moment the browser started encrypting, which is the one
-       * moment in the product nothing should move. */}
+      {/* On a phone the action is in the bar, so once it is pressed the whole
+       * panel closes toward it rather than turning into it. */}
       <div
         className={cn(
-          "transition-opacity duration-[var(--duration-quick)] motion-reduce:transition-none",
-          locking && "opacity-50"
+          "grid transition-[grid-template-rows,opacity] duration-[var(--duration-stretch)] motion-reduce:transition-none",
+          held && !atDesk
+            ? "grid-rows-[0fr] opacity-0 ease-[var(--ease-out-quick)]"
+            : "grid-rows-[1fr] opacity-100 ease-[var(--ease-in-out-soft)]"
         )}
       >
+        <div className="min-h-0 overflow-hidden">
+          <Panel
+            armed={armed}
+            className={cn("overflow-hidden", live && "border-accent/40")}
+            focused={focused && !held}
+          >
+            {/* Everything the sender owns closes together once they press: it is no
+             * longer theirs to edit, and it sinks toward the action it is going into. */}
+            <div
+              className={cn(
+                "grid transition-[grid-template-rows] duration-[var(--duration-stretch)] motion-reduce:transition-none",
+                held
+                  ? "grid-rows-[0fr] ease-[var(--ease-out-quick)]"
+                  : "grid-rows-[1fr] ease-[var(--ease-in-out-soft)]"
+              )}
+            >
+              <div
+                className={cn(
+                  "ss-stretch-sink min-h-0 overflow-hidden",
+                  held
+                    ? "pointer-events-none translate-y-10 opacity-0 blur-[2px]"
+                    : "translate-y-0 opacity-100"
+                )}
+                inert={held}
+              >
+                <DropZone armed={armed}>
+                  {/* The caret is already here when the sender arrives from Slack, and
+                   * nowhere else. They pressed Enter in a channel a few seconds ago to
+                   * open this window, so landing anywhere but the field spends the one
+                   * move the whole integration exists to save. On the homepage the same
+                   * autofocus would be wrong: a stranger reading it has not begun, and
+                   * a phone would answer with a keyboard nobody asked for. */}
+                  <SecretArea
+                    autoFocus={slack !== null}
+                    className="min-h-[132px] px-5 pt-4 pb-3 md:min-h-[158px] md:pt-5 md:pb-2"
+                    onBlur={onBlur}
+                    onChange={(event) => setNote(event.target.value)}
+                    onFocus={onFocus}
+                    onKeyDown={onNoteKey}
+                    placeholder="Paste the secret you need to send"
+                    rows={noteRows(note)}
+                    value={note}
+                  />
+                </DropZone>
+
+                {/* Stacked at 390: a 92px label column leaves a mono input about
+                 * nineteen characters wide, and the sender's one job on these two lines
+                 * is checking that what they pasted is what they meant. */}
+                <Collapse open={pairOpen}>
+                  <FieldRow
+                    className="border-hairline border-t"
+                    density={density}
+                    inputRef={fields.username}
+                    label="username"
+                    layout={layout}
+                    onBlur={onBlur}
+                    onChange={setUsername}
+                    onFocus={onFocus}
+                    onRemove={removePair}
+                    placeholder="Paste the username"
+                    value={pair === null ? "" : pair.username}
+                  />
+                  <FieldRow
+                    className="border-hairline border-t"
+                    density={density}
+                    label="password"
+                    layout={layout}
+                    onBlur={onBlur}
+                    onChange={setPairPassword}
+                    onFocus={onFocus}
+                    onRemove={removePair}
+                    placeholder="Paste the password"
+                    value={pair === null ? "" : pair.password}
+                  />
+                </Collapse>
+
+                {/* Under the parts the sender typed, in the order they attached them,
+                 * which is the order the envelope numbers them in. */}
+                {files.map((file) => (
+                  <Collapse key={file.id} open={file.open}>
+                    <FileRow
+                      className="border-hairline border-t"
+                      density={density}
+                      layout={layout}
+                      meta={spokenSize(file.size)}
+                      name={file.name}
+                      onRemove={() => removeFile(file.id)}
+                    />
+                  </Collapse>
+                ))}
+
+                <Affordances />
+
+                <Collapse open={sealOpen}>
+                  <SealRow />
+                </Collapse>
+              </div>
+            </div>
+
+            <OptionsRow
+              action={<Slab primary={primary} />}
+              addPasswordRef={affordances.seal}
+              density="responsive"
+              expiry={
+                <ExpiryPicker
+                  density="responsive"
+                  onChange={setExpiry}
+                  value={expiry}
+                />
+              }
+              onAddPassword={addSeal}
+              passwordSet={seal !== null}
+              quiet={locking}
+              stretched={held}
+            />
+          </Panel>
+        </div>
+      </div>
+
+      {/* These leave with the parts they explain once the sender presses, because
+       * by then the press has decided everything they describe. */}
+      <Collapse enter={false} open={!held}>
         {/* The destination, said before the sender commits rather than after. The
          * second sentence is the reason this window is open at all, so it sits on
          * the same line of thought as the first. */}
@@ -489,7 +611,7 @@ export function Envelope() {
             Create link waits until you type it, or take the line off again.
           </p>
         </Collapse>
-      </div>
+      </Collapse>
 
       <Refusal />
 

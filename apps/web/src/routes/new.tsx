@@ -2,11 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { PhoneBar } from "../compose/bar";
 import { ComposeProvider, useComposing } from "../compose/composing";
-import { Envelope } from "../compose/envelope";
-import { PostedReceipt, Receipt } from "../compose/receipt";
-import { PhaseSwap } from "../lib/motion";
+import { Fold } from "../compose/fold";
 import { slackContextHere } from "../slack/payload";
-import { Collapse } from "../ui/collapse";
 import { SiteNav } from "../ui/site-nav";
 import { WatchProvider } from "../watch/watching";
 
@@ -46,50 +43,6 @@ import { WatchProvider } from "../watch/watching";
 export const Route = createFileRoute("/new")({
   component: New,
 });
-
-/* Which receipt is this press's answer: the past tense one only where the messages
- * actually went. A handle past its window makes an ordinary link and gets the
- * ordinary receipt, rather than naming a channel nothing reached. */
-function Sent() {
-  const { posted } = useComposing();
-
-  return posted ? <PostedReceipt /> : <Receipt />;
-}
-
-function Fold() {
-  const { stage, started } = useComposing();
-
-  const compose = (
-    <div className="flex flex-col items-center">
-      <Collapse className="w-full" enter={false} open={!started}>
-        <div className="mx-auto max-w-[760px] pb-8 text-center md:pb-0">
-          <h1 className="text-balance font-display text-display-sm text-ink-strong md:text-display">
-            Send a secret
-            <br />
-            that <span className="text-accent">disappears.</span>
-          </h1>
-          <p className="mx-auto mt-4 max-w-[480px] font-sans text-body text-ink-muted md:mt-7">
-            Type it, paste it, or <span className="md:hidden">add a file.</span>
-            <span className="hidden md:inline">
-              drop a file in. It's locked in this browser before it goes
-              anywhere.
-            </span>
-          </p>
-        </div>
-      </Collapse>
-
-      <Envelope />
-    </div>
-  );
-
-  return (
-    <div className="px-5 pt-8 md:min-h-[760px] md:px-6 md:pt-[84px]">
-      <PhaseSwap move="advance" phase={stage}>
-        {stage === "compose" ? compose : <Sent />}
-      </PhaseSwap>
-    </div>
-  );
-}
 
 function Page() {
   const { dragging } = useComposing();

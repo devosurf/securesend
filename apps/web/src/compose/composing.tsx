@@ -89,16 +89,17 @@ interface Attachment {
 export type Handoff = "idle" | "shared" | "copied";
 
 /**
- * The shortest the envelope may be seen to go quiet.
+ * The shortest the envelope may be seen to lock.
  *
  * The wait is real work and it is allowed to represent nothing else: encrypting a
  * note is a few milliseconds, and a password is a few hundred because deriving a
  * key from one is deliberately slow. Without a floor, the one moment the product's
- * promise is visible would sometimes be a flicker. The floor is the dim's own fade
- * plus one settle, which is the least a state can be shown in and be read.
- * Nothing caps it: a slow browser takes as long as it takes.
+ * promise is visible would sometimes be a flicker. The floor is the action's fill,
+ * `--duration-lock` in tokens.css, so the link arrives as the fill completes.
+ * Nothing caps it: a slow browser takes as long as it takes, and the fill waits
+ * full.
  */
-const LOCK_FLOOR_MS = 410;
+const LOCK_FLOOR_MS = 600;
 
 /**
  * How the receipt says an expiry, so it says it the way the setting did. Typed
@@ -197,6 +198,21 @@ export function useComposing(): Composing {
     throw new Error("this belongs inside ComposeProvider");
   }
   return composing;
+}
+
+/**
+ * The link this session last made, kept through Send another so the surfaces
+ * holding it can close over it rather than emptying first.
+ */
+export function useLastLink(): SecretLink | null {
+  const { link } = useComposing();
+  const [last, setLast] = useState(link);
+
+  if (link && link !== last) {
+    setLast(link);
+  }
+
+  return link ?? last;
 }
 
 export function spokenExpiry(expiry: Expiry): string {
@@ -393,7 +409,7 @@ export function ComposeProvider({
       /* A press can land while a file is still being read, because the row was drawn
        * before its bytes were in hand. It waits rather than sealing around a hole: an
        * envelope missing the file the sender watched themselves attach is the worst
-       * thing this could do quietly. The dim is already on screen, so the wait costs
+       * thing this could do quietly. The fill is already on screen, so the wait costs
        * the sender nothing but time. Nothing can join the set while this waits,
        * because attaching is refused for the length of the lock. */
       await Promise.all([...reads.current]);
@@ -510,10 +526,10 @@ export function ComposeProvider({
    */
   async function attach(chosen: ArrayLike<File>) {
     /*
-     * Not while the envelope is being sealed. The dim says the parts are no longer
-     * the sender's to edit, and this is the one way into the envelope that the dim
-     * does not cover: the drop handlers are on the page rather than on the panel, so
-     * a file dropped mid-lock reaches here whatever the panel looks like.
+     * Not while the envelope is being sealed. The closed panel says the parts are
+     * no longer the sender's to edit, and this is the one way into the envelope
+     * that it does not cover: the drop handlers are on the page rather than on the
+     * panel, so a file dropped mid-lock reaches here whatever the panel looks like.
      *
      * Refused rather than queued, because the press has already decided what it is
      * sealing. A row that appeared after that decision and was not in the secret

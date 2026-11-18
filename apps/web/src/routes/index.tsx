@@ -2,14 +2,11 @@ import { createFileRoute } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { PhoneBar } from "../compose/bar";
 import { ComposeProvider, useComposing } from "../compose/composing";
-import { Envelope } from "../compose/envelope";
-import { Receipt } from "../compose/receipt";
+import { Fold } from "../compose/fold";
 import { LINKS, OUTBOUND } from "../lib/links";
-import { PhaseSwap } from "../lib/motion";
 import { RouteLink } from "../lib/route-link";
 import { cn } from "../lib/utils";
 import { buttonVariants } from "../ui/button";
-import { Collapse } from "../ui/collapse";
 import { Icon } from "../ui/icon";
 import { SiteNav } from "../ui/site-nav";
 import { TextLink } from "../ui/text-link";
@@ -349,62 +346,6 @@ function AbuseMailLink() {
   );
 }
 
-/*
- * The fold: the header the whole product wears, and the envelope under it.
- *
- * The 760px floor is what lets every part a sender adds grow downward into room that
- * was already there, so nothing above the new part ever moves. On a phone that room
- * does not exist, so the introduction hands over its own height instead: it explains
- * the screen to somebody who has not begun, and the moment the caret lands they have
- * begun. A latch, never a toggle, because a header that bounces as you tab through a
- * form is worse than either state.
- *
- * The receipt takes the fold whole rather than arriving under the envelope. It is the
- * same job one step on, so it is an advance, which is the move the router plays
- * between pages and PhaseSwap plays inside one.
- */
-function Fold() {
-  const { stage, started } = useComposing();
-
-  const compose = (
-    <div className="flex flex-col items-center">
-      <Collapse className="w-full" enter={false} open={!started}>
-        <div className="mx-auto max-w-[760px] pb-8 text-center md:pb-0">
-          <h1 className="text-balance font-display text-display-sm text-ink-strong md:text-display">
-            Send a secret
-            <br />
-            that <span className="text-accent">disappears.</span>
-          </h1>
-          <p className="mx-auto mt-4 max-w-[480px] font-sans text-body text-ink-muted md:mt-7">
-            Type it, paste it, or <OnPhone>add a file.</OnPhone>
-            <AtDesk>
-              drop a file in. It's locked in this browser before it goes
-              anywhere.
-            </AtDesk>
-          </p>
-        </div>
-      </Collapse>
-
-      <Envelope />
-
-      {/* Under the envelope, in the same column, because it is about the same job one
-       * step later. It renders nothing at all on a browser that has never sent
-       * anything from here. */}
-      <div className="w-full max-w-[620px]">
-        <DeviceMemory />
-      </div>
-    </div>
-  );
-
-  return (
-    <div className="px-5 pt-8 md:min-h-[760px] md:px-6 md:pt-[84px]">
-      <PhaseSwap move="advance" phase={stage}>
-        {stage === "compose" ? compose : <Receipt />}
-      </PhaseSwap>
-    </div>
-  );
-}
-
 function Home() {
   return (
     /* Watching wraps composing, because the receipt is inside the composer and it is
@@ -439,7 +380,12 @@ function Page() {
       {/* The scroll region on a phone, and no box at all at a desk. */}
       <div className="min-h-0 flex-1 overflow-y-auto md:contents">
         <main className="relative">
-          <Fold />
+          {/* Under the envelope, in the same column, because it is about the same job
+           * one step later. It renders nothing at all on a browser that has never
+           * sent anything from here. */}
+          <Fold>
+            <DeviceMemory />
+          </Fold>
 
           {/* ---- how it works ------------------------------------------------
            * The mechanism is the pitch. Anyone can say "secure"; the only thing
