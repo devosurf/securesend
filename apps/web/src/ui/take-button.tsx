@@ -1,3 +1,4 @@
+import type { Ref } from "react";
 import { cn } from "../lib/utils";
 import { Button } from "./button";
 import { Icon, type IconName } from "./icon";
@@ -38,6 +39,8 @@ export interface TakeButtonProps {
   icon: IconName;
   label: string;
   onTake?: () => void;
+  /** So a screen that has just made the thing to take can put focus on it. */
+  ref?: Ref<HTMLButtonElement> | undefined;
   /** touch is the phone: the same control, thumb-sized, usually full width. */
   size?: "sm" | "md" | "touch";
   variant?: "primary" | "secondary" | "ghost";
@@ -60,6 +63,7 @@ export function TakeButton({
   variant = "primary",
   size = "md",
   className,
+  ref,
 }: TakeButtonProps) {
   function text() {
     if (busy) {
@@ -84,6 +88,7 @@ export function TakeButton({
         className
       )}
       onClick={onTake}
+      ref={ref}
       size={size}
       variant={variant}
     >
