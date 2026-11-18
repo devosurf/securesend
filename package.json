@@ -6,13 +6,14 @@
     "audit:claims": "vitest run --config scripts/claims/vitest.config.ts",
     "build": "pnpm -r build",
     "changeset": "changeset",
+    "design:sync": "node scripts/design/sync.ts",
     "dev": "pnpm -r --parallel dev",
     "images": "tsx scripts/images/render.ts",
     "lint": "biome check",
     "lint:fix": "biome check --write",
     "smoke": "playwright test",
     "test": "vitest run",
-    "typecheck": "pnpm -r typecheck && tsc --noEmit -p scripts/claims && tsc --noEmit -p scripts/images && tsc --noEmit -p e2e"
+    "typecheck": "pnpm -r typecheck && tsc --noEmit -p scripts/claims && tsc --noEmit -p scripts/images && tsc --noEmit -p scripts/design && tsc --noEmit -p e2e"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.6",
