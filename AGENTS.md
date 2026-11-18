@@ -162,3 +162,5 @@ that does: the compose seam proves the name never reaches the request, and the
 api seam proves what was posted is what is stored, byte for byte. Neither test
 crosses into the other's side, because the api has no DOM lib and importing the
 encryption module there does not compile.
+
+Design lives in `design/` (spool). Read `design/AGENTS.md` before shaping UI; when `DESIGN.md` exists, read it first.
