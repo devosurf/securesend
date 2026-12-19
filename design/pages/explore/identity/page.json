@@ -1,0 +1,63 @@
+{
+  "rule": "rows",
+  "items": {
+    "round-1": {
+      "x": 160,
+      "y": 320,
+      "w": 640,
+      "made": {
+        "turn": "2011-identity",
+        "by": {
+          "person": "HyWru9epVgRDWpdWq-xp0Dj4",
+          "agent": true,
+          "by": null
+        },
+        "step": "da13ec973e90c5560871d80a89199284",
+        "hash": "0823cbfecd35d3cefc9ad560550ae48a2fb8ffbdce792cec91f20b50f62f17d5",
+        "reads": false,
+        "inputs": []
+      }
+    },
+    "identity--cut": {
+      "x": 920,
+      "y": 320,
+      "w": 1440,
+      "h": 900,
+      "planned": {
+        "turn": "2011-identity",
+        "by": null
+      }
+    },
+    "identity--tide": {
+      "x": 2480,
+      "y": 320,
+      "w": 1440,
+      "h": 900,
+      "planned": {
+        "turn": "2011-identity",
+        "by": null
+      }
+    }
+  },
+  "order": [
+    "section/94ad6503429205af719917746fac799f",
+    "round-1",
+    "identity--cut",
+    "identity--tide"
+  ],
+  "rows": {
+    "direction": "down",
+    "gap": 480
+  },
+  "sections": {
+    "94ad6503429205af719917746fac799f": {
+      "name": "Round 1",
+      "rule": "rows",
+      "members": [
+        "round-1",
+        "identity--cut",
+        "identity--tide"
+      ]
+    }
+  }
+}

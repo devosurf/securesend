@@ -1,5 +1,7 @@
 # AGENTS.md
 
+Design lives in `design/` (Spool Next). Run `spool` there and read its `AGENTS.md` before shaping UI; when `DESIGN.md` exists, read it first.
+
 ## What this is
 
 SecureSend does one job in ten seconds: you paste a secret, you get one link,
