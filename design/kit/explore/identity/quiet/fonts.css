@@ -1,0 +1,15 @@
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-weight: 200 800;
+  src: url("../../../../assets/quiet/bricolage-grotesque-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter Tight";
+  font-weight: 400 700;
+  src: url("../../../../assets/quiet/inter-tight-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 400 500;
+  src: url("../../../../assets/quiet/jetbrains-mono-latin.woff2") format("woff2");
+}
