@@ -1,9 +1,49 @@
 {
   "rule": "rows",
   "items": {
+    "hero--aperture": {
+      "x": 7160.0,
+      "y": 320.0
+    },
+    "hero--cut": {
+      "x": 920.0,
+      "y": 320.0
+    },
+    "hero--leaf": {
+      "x": 13400.0,
+      "y": 320.0
+    },
+    "hero--press": {
+      "x": 4040.0,
+      "y": 320.0
+    },
+    "hero--prism": {
+      "x": 14960.0,
+      "y": 320.0
+    },
+    "hero--relay": {
+      "x": 10280.0,
+      "y": 320.0
+    },
+    "hero--slip": {
+      "x": 5600.0,
+      "y": 320.0
+    },
+    "hero--terminal": {
+      "x": 11840.0,
+      "y": 320.0
+    },
+    "hero--tide": {
+      "x": 2480.0,
+      "y": 320.0
+    },
+    "hero--veil": {
+      "x": 8720.0,
+      "y": 320.0
+    },
     "identity--cut": {
-      "x": 920,
-      "y": 320,
+      "x": 920.0,
+      "y": 2180.0,
       "made": {
         "turn": "2011-font",
         "by": {
@@ -24,8 +64,8 @@
       }
     },
     "identity--tide": {
-      "x": 2480,
-      "y": 320,
+      "x": 2480.0,
+      "y": 2180.0,
       "made": {
         "turn": "2011-font",
         "by": {
@@ -40,8 +80,8 @@
       }
     },
     "round-1": {
-      "x": 160,
-      "y": 320,
+      "x": 160.0,
+      "y": 2180.0,
       "w": 640.0,
       "h": 166.0,
       "made": {
@@ -58,133 +98,33 @@
       }
     },
     "round-2": {
-      "x": 160,
-      "y": 2180,
-      "w": 640,
-      "h": 400,
-      "planned": {
+      "x": 160.0,
+      "y": 320.0,
+      "w": 640.0,
+      "h": 92.0,
+      "made": {
         "turn": "2011-heroes",
-        "by": null
-      }
-    },
-    "hero--cut": {
-      "x": 920,
-      "y": 2180,
-      "w": 1440,
-      "h": 900,
-      "planned": {
-        "turn": "2011-heroes",
-        "by": null
-      }
-    },
-    "hero--tide": {
-      "x": 2480,
-      "y": 2180,
-      "w": 1440,
-      "h": 900,
-      "planned": {
-        "turn": "2011-heroes",
-        "by": null
-      }
-    },
-    "hero--press": {
-      "x": 4040,
-      "y": 2180,
-      "w": 1440,
-      "h": 900,
-      "planned": {
-        "turn": "2011-heroes",
-        "by": null
-      }
-    },
-    "hero--slip": {
-      "x": 5600,
-      "y": 2180,
-      "w": 1440,
-      "h": 900,
-      "planned": {
-        "turn": "2011-heroes",
-        "by": null
-      }
-    },
-    "hero--aperture": {
-      "x": 7160,
-      "y": 2180,
-      "w": 1440,
-      "h": 900,
-      "planned": {
-        "turn": "2011-heroes",
-        "by": null
-      }
-    },
-    "hero--veil": {
-      "x": 8720,
-      "y": 2180,
-      "w": 1440,
-      "h": 900,
-      "planned": {
-        "turn": "2011-heroes",
-        "by": null
-      }
-    },
-    "hero--relay": {
-      "x": 10280,
-      "y": 2180,
-      "w": 1440,
-      "h": 900,
-      "planned": {
-        "turn": "2011-heroes",
-        "by": null
-      }
-    },
-    "hero--terminal": {
-      "x": 11840,
-      "y": 2180,
-      "w": 1440,
-      "h": 900,
-      "planned": {
-        "turn": "2011-heroes",
-        "by": null
-      }
-    },
-    "hero--leaf": {
-      "x": 13400,
-      "y": 2180,
-      "w": 1440,
-      "h": 900,
-      "planned": {
-        "turn": "2011-heroes",
-        "by": null
-      }
-    },
-    "hero--prism": {
-      "x": 14960,
-      "y": 2180,
-      "w": 1440,
-      "h": 900,
-      "planned": {
-        "turn": "2011-heroes",
-        "by": null
+        "by": {
+          "person": "HyWru9epVgRDWpdWq-xp0Dj4",
+          "agent": true,
+          "by": null
+        },
+        "step": "e3be540c4a9314bc914940cd816e48e7",
+        "hash": "7ebb2eb9d1fad9ff7b32365dce4ee9d903481660f7f25486636c58c7859f13b0",
+        "reads": false,
+        "inputs": [
+          {
+            "item": "identity--cut",
+            "page": "explore/identity",
+            "version": "db94063b25ed6880cbcaa18a77084ae90a5cdf4fa848109b797639c447b17174"
+          }
+        ]
       }
     }
   },
   "order": [
-    "section/94ad6503429205af719917746fac799f",
-    "round-1",
-    "identity--cut",
-    "identity--tide",
     "section/2437d8a19f1e273545692385177ef2a2",
-    "round-2",
-    "hero--cut",
-    "hero--tide",
-    "hero--press",
-    "hero--slip",
-    "hero--aperture",
-    "hero--veil",
-    "hero--relay",
-    "hero--terminal",
-    "hero--leaf",
-    "hero--prism"
+    "section/94ad6503429205af719917746fac799f"
   ],
   "sections": {
     "2437d8a19f1e273545692385177ef2a2": {
@@ -211,7 +151,12 @@
         "round-1",
         "identity--cut",
         "identity--tide"
-      ]
+      ],
+      "rows": {
+        "wraps": true,
+        "wrap_width": 4252,
+        "direction": "across"
+      }
     }
   },
   "rows": {
