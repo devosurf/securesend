@@ -2,8 +2,8 @@
   "rule": "rows",
   "items": {
     "identity--cut": {
-      "x": 920.0,
-      "y": 320.0,
+      "x": 920,
+      "y": 320,
       "made": {
         "turn": "2011-font",
         "by": {
@@ -24,8 +24,8 @@
       }
     },
     "identity--tide": {
-      "x": 2480.0,
-      "y": 320.0,
+      "x": 2480,
+      "y": 320,
       "made": {
         "turn": "2011-font",
         "by": {
@@ -40,8 +40,8 @@
       }
     },
     "round-1": {
-      "x": 160.0,
-      "y": 320.0,
+      "x": 160,
+      "y": 320,
       "w": 640.0,
       "h": 166.0,
       "made": {
@@ -56,15 +56,154 @@
         "reads": false,
         "inputs": []
       }
+    },
+    "round-2": {
+      "x": 160,
+      "y": 2180,
+      "w": 640,
+      "h": 400,
+      "planned": {
+        "turn": "2011-heroes",
+        "by": null
+      }
+    },
+    "hero--cut": {
+      "x": 920,
+      "y": 2180,
+      "w": 1440,
+      "h": 900,
+      "planned": {
+        "turn": "2011-heroes",
+        "by": null
+      }
+    },
+    "hero--tide": {
+      "x": 2480,
+      "y": 2180,
+      "w": 1440,
+      "h": 900,
+      "planned": {
+        "turn": "2011-heroes",
+        "by": null
+      }
+    },
+    "hero--press": {
+      "x": 4040,
+      "y": 2180,
+      "w": 1440,
+      "h": 900,
+      "planned": {
+        "turn": "2011-heroes",
+        "by": null
+      }
+    },
+    "hero--slip": {
+      "x": 5600,
+      "y": 2180,
+      "w": 1440,
+      "h": 900,
+      "planned": {
+        "turn": "2011-heroes",
+        "by": null
+      }
+    },
+    "hero--aperture": {
+      "x": 7160,
+      "y": 2180,
+      "w": 1440,
+      "h": 900,
+      "planned": {
+        "turn": "2011-heroes",
+        "by": null
+      }
+    },
+    "hero--veil": {
+      "x": 8720,
+      "y": 2180,
+      "w": 1440,
+      "h": 900,
+      "planned": {
+        "turn": "2011-heroes",
+        "by": null
+      }
+    },
+    "hero--relay": {
+      "x": 10280,
+      "y": 2180,
+      "w": 1440,
+      "h": 900,
+      "planned": {
+        "turn": "2011-heroes",
+        "by": null
+      }
+    },
+    "hero--terminal": {
+      "x": 11840,
+      "y": 2180,
+      "w": 1440,
+      "h": 900,
+      "planned": {
+        "turn": "2011-heroes",
+        "by": null
+      }
+    },
+    "hero--leaf": {
+      "x": 13400,
+      "y": 2180,
+      "w": 1440,
+      "h": 900,
+      "planned": {
+        "turn": "2011-heroes",
+        "by": null
+      }
+    },
+    "hero--prism": {
+      "x": 14960,
+      "y": 2180,
+      "w": 1440,
+      "h": 900,
+      "planned": {
+        "turn": "2011-heroes",
+        "by": null
+      }
     }
   },
   "order": [
     "section/94ad6503429205af719917746fac799f",
     "round-1",
     "identity--cut",
-    "identity--tide"
+    "identity--tide",
+    "section/2437d8a19f1e273545692385177ef2a2",
+    "round-2",
+    "hero--cut",
+    "hero--tide",
+    "hero--press",
+    "hero--slip",
+    "hero--aperture",
+    "hero--veil",
+    "hero--relay",
+    "hero--terminal",
+    "hero--leaf",
+    "hero--prism"
   ],
   "sections": {
+    "2437d8a19f1e273545692385177ef2a2": {
+      "name": "Round 2",
+      "rule": "rows",
+      "members": [
+        "round-2",
+        "hero--cut",
+        "hero--tide",
+        "hero--press",
+        "hero--slip",
+        "hero--aperture",
+        "hero--veil",
+        "hero--relay",
+        "hero--terminal",
+        "hero--leaf",
+        "hero--prism"
+      ]
+    },
     "94ad6503429205af719917746fac799f": {
       "name": "Round 1",
       "rule": "rows",

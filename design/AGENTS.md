@@ -74,7 +74,7 @@ Audited at: none
 
 | Question | Ticket | Round | Where it stands |
 | --- | --- | --- | --- |
-| Identity and home | Task 2011 | 1 | Identity on working primitives first. Then system sheets. Only then home. |
+| Identity and home | Task 2011 | 2 | Judge identity on ten working homepage heroes. Build shared primitives from the winner. |
 | Mac to agent chat | Task 2012 | 0 | Explore link handling before drawing |
 | Send and open | Task 2011 | 0 | Next: paste, .env, files, expiry, copy, revoke and reveal. Test 1 GB and seven days before promising either. |
 
