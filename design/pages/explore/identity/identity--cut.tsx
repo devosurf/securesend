@@ -1,3 +1,5 @@
+import "@fontsource-variable/geist";
+import "@fontsource-variable/geist-mono";
 import { knob } from 'spool'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 
@@ -32,12 +34,12 @@ const SHEET_CSS = `
   --teal-ink: #021613;
   --coral: #f2806c;
   --ease: cubic-bezier(0.2, 0, 0, 1);
-  font-family: Geist, Inter, ui-sans-serif, system-ui, sans-serif;
+  font-family: "Geist Variable", Inter, ui-sans-serif, system-ui, sans-serif;
   font-feature-settings: "ss01", "cv11";
   -webkit-font-smoothing: antialiased;
 }
 .cs .mono {
-  font-family: "Geist Mono", "JetBrains Mono", "DM Mono", ui-monospace, Menlo, monospace;
+  font-family: "Geist Mono Variable", "JetBrains Mono", "DM Mono", ui-monospace, Menlo, monospace;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0;
 }

@@ -1,10 +1,49 @@
 {
   "rule": "rows",
   "items": {
+    "identity--cut": {
+      "x": 920.0,
+      "y": 320.0,
+      "made": {
+        "turn": "2011-font",
+        "by": {
+          "person": "HyWru9epVgRDWpdWq-xp0Dj4",
+          "agent": true,
+          "by": null
+        },
+        "step": "a22ca49434ebf8994ea0f5eb919b19b1",
+        "hash": "db94063b25ed6880cbcaa18a77084ae90a5cdf4fa848109b797639c447b17174",
+        "reads": false,
+        "inputs": [
+          {
+            "item": "identity--tide",
+            "page": "explore/identity",
+            "version": "8426b08b13941079c404e76738f5b19938190500b167e9e358157d6c536a3fb9"
+          }
+        ]
+      }
+    },
+    "identity--tide": {
+      "x": 2480.0,
+      "y": 320.0,
+      "made": {
+        "turn": "2011-font",
+        "by": {
+          "person": "HyWru9epVgRDWpdWq-xp0Dj4",
+          "agent": true,
+          "by": null
+        },
+        "step": "a22ca49434ebf8994ea0f5eb919b19b1",
+        "hash": "6c3a681aea48f1b17cca4e8a0ceff7934cd01357f8a85e8bd56ef478cba1dad0",
+        "reads": false,
+        "inputs": []
+      }
+    },
     "round-1": {
-      "x": 160,
-      "y": 320,
-      "w": 640,
+      "x": 160.0,
+      "y": 320.0,
+      "w": 640.0,
+      "h": 166.0,
       "made": {
         "turn": "2011-identity",
         "by": {
@@ -17,26 +56,6 @@
         "reads": false,
         "inputs": []
       }
-    },
-    "identity--cut": {
-      "x": 920,
-      "y": 320,
-      "w": 1440,
-      "h": 900,
-      "planned": {
-        "turn": "2011-identity",
-        "by": null
-      }
-    },
-    "identity--tide": {
-      "x": 2480,
-      "y": 320,
-      "w": 1440,
-      "h": 900,
-      "planned": {
-        "turn": "2011-identity",
-        "by": null
-      }
     }
   },
   "order": [
@@ -45,10 +64,6 @@
     "identity--cut",
     "identity--tide"
   ],
-  "rows": {
-    "direction": "down",
-    "gap": 480
-  },
   "sections": {
     "94ad6503429205af719917746fac799f": {
       "name": "Round 1",
@@ -59,5 +74,9 @@
         "identity--tide"
       ]
     }
+  },
+  "rows": {
+    "direction": "down",
+    "gap": 480
   }
 }

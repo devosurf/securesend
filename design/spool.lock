@@ -1,0 +1,34 @@
+{
+  "packages": {
+    "@fontsource-variable/geist-mono@5.3.1": {
+      "integrity": "sha512-v56FPkAweNYp/9XlfU2pTs+8nDAKDuP8VGyXty/95BDJjEuGftAY7sWQ58C7iQF2MXM4rL2zGlpzPDIEGJWebw=="
+    },
+    "@fontsource-variable/geist@5.3.1": {
+      "integrity": "sha512-s87HOQJ5W0CjbcUleorSPFCZHs/P8i/a3Pl/OWU6U0LAKJAY01HuwVe2JRshu0agZCQnuf8SYDZDp0RuBWN38w=="
+    }
+  },
+  "built": {
+    "of": "0008df7911204c75655732ddc61ab0219b79dbf9cafbe870c2e03701bc5cff72",
+    "entries": {
+      "@fontsource-variable/geist": "_fontsource-variable_geist-d6037757/entry.js",
+      "@fontsource-variable/geist-mono": "_fontsource-variable_geist-mono-ed9c6ba4/entry.js"
+    },
+    "files": {
+      "_fontsource-variable_geist-d6037757/19f9c92546aa300c.woff2": "19f9c92546aa300c312235e3125af1b81394d8db9a4bc4a425cd5b641d2d54e1",
+      "_fontsource-variable_geist-d6037757/2317fa4bb293c9c0.woff2": "2317fa4bb293c9c0b110e18315d529235c47a0ddd3338cea3d8c7955e927899e",
+      "_fontsource-variable_geist-d6037757/6894439694946a58.woff2": "6894439694946a589d157ece003086960a6a4013d74a813dab7602efdb3d8c09",
+      "_fontsource-variable_geist-d6037757/824f485b5d26e2f2.woff2": "824f485b5d26e2f2da3c2b236132ece1bc8e4e43373452950bb0e40548b4313f",
+      "_fontsource-variable_geist-d6037757/8fa40e5d24824773.woff2": "8fa40e5d248247735eb97a0bd593b8852440430600d6ba01364c31fe0abc1fe1",
+      "_fontsource-variable_geist-d6037757/entry.css": "eb013c83bbc001b31adcb565209efee05b0bf597478e12542d8d602bf95dabbb",
+      "_fontsource-variable_geist-d6037757/entry.js": "ea2d2de37328584663b8e5eb92cb366f7394ecc41f1c8d45e31dc72384de9ec5",
+      "_fontsource-variable_geist-mono-ed9c6ba4/1a189eb997c3e2ec.woff2": "1a189eb997c3e2ece68373e387afaec9e8617424186c4b1ab3cff7c54ba6223b",
+      "_fontsource-variable_geist-mono-ed9c6ba4/4866787fc952dbdb.woff2": "4866787fc952dbdbd591d6923d67bc21c2d894b93f34ab69d0cdf25d47bfb2df",
+      "_fontsource-variable_geist-mono-ed9c6ba4/5bb66d8319ba1602.woff2": "5bb66d8319ba1602bb2eb67dce8d79c2b4687be8ce183a0574433e949b3c60ad",
+      "_fontsource-variable_geist-mono-ed9c6ba4/684ad5b531f81d43.woff2": "684ad5b531f81d43c1e8c7038262d5db7cdc1f68006e04d6c7769efa8d33c8cc",
+      "_fontsource-variable_geist-mono-ed9c6ba4/cd8800999070b729.woff2": "cd8800999070b729e1cc0bf7a48da6c3ac096a044251171b9a7574b56d96d4b4",
+      "_fontsource-variable_geist-mono-ed9c6ba4/d39b60889a94a527.woff2": "d39b60889a94a527a7f73c7988a2d6efb6c081614aef683b0b386c02d74c2175",
+      "_fontsource-variable_geist-mono-ed9c6ba4/entry.css": "2194e83811b8419462bcadc0610d35e28f636cbfb3612a60f70ddb9b791df87a",
+      "_fontsource-variable_geist-mono-ed9c6ba4/entry.js": "ea2d2de37328584663b8e5eb92cb366f7394ecc41f1c8d45e31dc72384de9ec5"
+    }
+  }
+}

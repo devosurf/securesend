@@ -1,3 +1,5 @@
+import "@fontsource-variable/geist";
+import "@fontsource-variable/geist-mono";
 import { useState, useRef, type ReactNode } from "react"
 
 export const size = { w: 1440, h: 900 }
@@ -12,11 +14,11 @@ const surface = `
   --ink: #edf6f6;
   --tide: #64edda;
   --fault: #ff998d;
-  --mono: "Geist Mono", ui-monospace, monospace;
+  --mono: "Geist Mono Variable", ui-monospace, monospace;
   --ease: cubic-bezier(.16,.76,.25,1);
   --rim: inset 0 1px 0 #f1ffff21, inset 0 0 0 1px #bdefff0a, 0 2px 3px #010507aa;
   --groove: inset 0 2px 4px #010405cc, 0 1px 0 #ebffff0e;
-  font: 450 16px/1.5 "Geist", system-ui, sans-serif;
+  font: 450 16px/1.5 "Geist Variable", system-ui, sans-serif;
   letter-spacing: -.012em;
   color: var(--ink);
   height: 900px;
@@ -41,7 +43,7 @@ const surface = `
 }
 .tide .brand { display: flex; align-items: center; gap: 16px; font-size: 46px; font-weight: 590; letter-spacing: -.059em; line-height: 60px }
 .tide .type { display: grid; gap: 45px }
-.tide .display { font: 510 68px/72px "Geist", system-ui, sans-serif; letter-spacing: -.061em }
+.tide .display { font: 510 68px/72px "Geist Variable", system-ui, sans-serif; letter-spacing: -.061em }
 .tide .body { font-size: 20px; font-weight: 420; letter-spacing: -.022em; line-height: 28px }
 .tide .sample { color: var(--tide); font: 450 20px/28px var(--mono); letter-spacing: -.025em }
 .tide .spec { margin-top: 11px; font-size: 14px; color: var(--quiet); font-weight: 415; display: flex; gap: 11px; align-items: center; line-height: 20px }
@@ -258,7 +260,7 @@ export default function Tide() {
   const [lit, setLit] = useState(true)
   const invalid = required && password.length < 8
   return (
-    <main className="tide" data-ok="Compare locally installed Geist faces in this single-file study before bundling the chosen type." onPointerDown={() => setLit(false)} onFocus={() => setLit(false)}>
+    <main className="tide" onPointerDown={() => setLit(false)} onFocus={() => setLit(false)}>
       <style data-name="material">{surface}</style>
       <Identity />
       <section data-name="controls" className="controls">
