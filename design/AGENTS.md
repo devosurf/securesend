@@ -64,6 +64,8 @@ The current homepage in apps/web/src/routes/index.tsx puts the tool first. Compa
 
 ### Not here
 
+"without being glowy or like too much, just be creative" (Cata, 2026-12-20).
+
 No eyebrow labels, shadow cards, em dashes or marketing filler.
 
 ## Questions
@@ -74,7 +76,7 @@ Audited at: none
 
 | Question | Ticket | Round | Where it stands |
 | --- | --- | --- | --- |
-| Identity and home | Task 2011 | 3 | Keep the current centered hero. Compare quiet treatments only. |
+| Identity and home | Task 2011 | 4 | Ten new identities on the centred product. No glow. |
 | Mac to agent chat | Task 2012 | 0 | Explore link handling before drawing |
 | Send and open | Task 2011 | 0 | Next: paste, .env, files, expiry, copy, revoke and reveal. Test 1 GB and seven days before promising either. |
 
