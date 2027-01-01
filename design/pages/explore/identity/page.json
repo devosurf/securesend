@@ -60,12 +60,7 @@
     "round-2": {
       "x": 160,
       "y": 2180,
-      "w": 640,
-      "h": 400,
-      "planned": {
-        "turn": "2011-heroes",
-        "by": null
-      }
+      "w": 640
     },
     "hero--cut": {
       "x": 920,
@@ -130,21 +125,33 @@
     "hero--relay": {
       "x": 10280,
       "y": 2180,
-      "w": 1440,
-      "h": 900,
-      "planned": {
-        "turn": "2011-heroes",
-        "by": null
+      "made": {
+        "turn": "2011-2-relay",
+        "by": {
+          "person": "HyWru9epVgRDWpdWq-xp0Dj4",
+          "agent": true,
+          "by": null
+        },
+        "step": "a8654e4755928ad31f1a832f3d6c2a7b",
+        "hash": "1e73640f989e7c5a0489b25ff7456c7c03c6c3311db2a9d47590319cf8eaccb0",
+        "reads": false,
+        "inputs": []
       }
     },
     "hero--terminal": {
       "x": 11840,
       "y": 2180,
-      "w": 1440,
-      "h": 900,
-      "planned": {
-        "turn": "2011-heroes",
-        "by": null
+      "made": {
+        "turn": "2011-2-relay",
+        "by": {
+          "person": "HyWru9epVgRDWpdWq-xp0Dj4",
+          "agent": true,
+          "by": null
+        },
+        "step": "bfe25a5260b1e53676c25e7372c2872f",
+        "hash": "73389f1f9c3e6878b8e5a3add3a49dcd8854d3a4f25f0f84a83bfd625cc67d2f",
+        "reads": false,
+        "inputs": []
       }
     },
     "hero--leaf": {
