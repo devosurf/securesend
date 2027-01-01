@@ -179,104 +179,41 @@
         "inputs": []
       }
     },
-    "send--thread": {
+    "send--slot": {
       "x": 920,
       "y": 6435,
-      "w": 1440,
-      "h": 900,
-      "planned": {
+      "made": {
         "turn": "2011-matte",
-        "by": null
-      }
-    },
-    "send--stamp": {
-      "x": 2480,
-      "y": 6435,
-      "w": 1440,
-      "h": 900,
-      "planned": {
-        "turn": "2011-matte",
-        "by": null
-      }
-    },
-    "send--blind": {
-      "x": 4040,
-      "y": 6435,
-      "w": 1440,
-      "h": 900,
-      "planned": {
-        "turn": "2011-matte",
-        "by": null
-      }
-    },
-    "send--margin": {
-      "x": 5600,
-      "y": 6435,
-      "w": 1440,
-      "h": 900,
-      "planned": {
-        "turn": "2011-matte",
-        "by": null
-      }
-    },
-    "send--slot": {
-      "x": 7160,
-      "y": 6435,
-      "w": 1440,
-      "h": 900,
-      "planned": {
-        "turn": "2011-matte",
-        "by": null
+        "by": {
+          "person": "HyWru9epVgRDWpdWq-xp0Dj4",
+          "agent": true,
+          "by": null
+        },
+        "step": "ed0916141354b63aca1bbf51b2288891",
+        "hash": "897957eb3cc5f555ca2a71d90a8cc474672a977aaa5d6c7c57ad3381798c97b9",
+        "reads": false,
+        "inputs": [
+          {
+            "file": "kit/explore/identity/quiet/fonts.css",
+            "hash": "1cf9628554e19e5bf168798531bb174d4e154dc4028b8ee3d138234ad8ebaea9"
+          }
+        ]
       }
     },
     "send--crease": {
-      "x": 8720,
+      "x": 2480,
       "y": 6435,
-      "w": 1440,
-      "h": 900,
-      "planned": {
+      "made": {
         "turn": "2011-matte",
-        "by": null
-      }
-    },
-    "send--flock": {
-      "x": 10280,
-      "y": 6435,
-      "w": 1440,
-      "h": 900,
-      "planned": {
-        "turn": "2011-matte",
-        "by": null
-      }
-    },
-    "send--orbit": {
-      "x": 11840,
-      "y": 6435,
-      "w": 1440,
-      "h": 900,
-      "planned": {
-        "turn": "2011-matte",
-        "by": null
-      }
-    },
-    "send--caret": {
-      "x": 13400,
-      "y": 6435,
-      "w": 1440,
-      "h": 900,
-      "planned": {
-        "turn": "2011-matte",
-        "by": null
-      }
-    },
-    "send--tab": {
-      "x": 14960,
-      "y": 6435,
-      "w": 1440,
-      "h": 900,
-      "planned": {
-        "turn": "2011-matte",
-        "by": null
+        "by": {
+          "person": "HyWru9epVgRDWpdWq-xp0Dj4",
+          "agent": true,
+          "by": null
+        },
+        "step": "ed0916141354b63aca1bbf51b2288891",
+        "hash": "fd54b49800058e8f2d5e8edea5a571a3ef324377c1012dabedd02cb06c91a3b8",
+        "reads": false,
+        "inputs": []
       }
     }
   },
@@ -291,16 +228,8 @@
     "home--handoff",
     "section/8c54e08beb636913393b4d31c20f89c8",
     "round-4",
-    "send--thread",
-    "send--stamp",
-    "send--blind",
-    "send--margin",
     "send--slot",
-    "send--crease",
-    "send--flock",
-    "send--orbit",
-    "send--caret",
-    "send--tab"
+    "send--crease"
   ],
   "sections": {
     "2437d8a19f1e273545692385177ef2a2": {
@@ -325,16 +254,8 @@
       "rule": "rows",
       "members": [
         "round-4",
-        "send--thread",
-        "send--stamp",
-        "send--blind",
-        "send--margin",
         "send--slot",
-        "send--crease",
-        "send--flock",
-        "send--orbit",
-        "send--caret",
-        "send--tab"
+        "send--crease"
       ]
     },
     "94ad6503429205af719917746fac799f": {
