@@ -129,41 +129,54 @@
     "round-3": {
       "x": 160,
       "y": 4575,
-      "w": 640,
-      "h": 400,
-      "planned": {
-        "turn": "2011-quiet",
-        "by": null
-      }
+      "w": 640
     },
     "home--still": {
       "x": 920,
       "y": 4575,
-      "w": 1440,
-      "h": 900,
-      "planned": {
+      "made": {
         "turn": "2011-quiet",
-        "by": null
+        "by": {
+          "person": "HyWru9epVgRDWpdWq-xp0Dj4",
+          "agent": true,
+          "by": null
+        },
+        "step": "42d85c4949c39c0099dee9ae05f4f4ea",
+        "hash": "3527faa64553c7110d942f0d8928b4d707929ec6a6f479ace994ea67ba46394f",
+        "reads": false,
+        "inputs": []
       }
     },
     "home--light": {
       "x": 2480,
       "y": 4575,
-      "w": 1440,
-      "h": 900,
-      "planned": {
+      "made": {
         "turn": "2011-quiet",
-        "by": null
+        "by": {
+          "person": "HyWru9epVgRDWpdWq-xp0Dj4",
+          "agent": true,
+          "by": null
+        },
+        "step": "42d85c4949c39c0099dee9ae05f4f4ea",
+        "hash": "956a901b9c83f49fa6b561cd004e361939ba07bea60255e2ec3ebf08d54a1cd1",
+        "reads": false,
+        "inputs": []
       }
     },
     "home--handoff": {
       "x": 4040,
       "y": 4575,
-      "w": 1440,
-      "h": 900,
-      "planned": {
+      "made": {
         "turn": "2011-quiet",
-        "by": null
+        "by": {
+          "person": "HyWru9epVgRDWpdWq-xp0Dj4",
+          "agent": true,
+          "by": null
+        },
+        "step": "42d85c4949c39c0099dee9ae05f4f4ea",
+        "hash": "cc27d2c8c827a54ebd10ff3b1116e6b49af910e2f9fdd790a48b52c307083aa3",
+        "reads": false,
+        "inputs": []
       }
     }
   },
