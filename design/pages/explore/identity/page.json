@@ -60,12 +60,7 @@
     "round-2": {
       "x": 160,
       "y": 2180,
-      "w": 640,
-      "h": 400,
-      "planned": {
-        "turn": "2011-heroes",
-        "by": null
-      }
+      "w": 640
     },
     "hero--cut": {
       "x": 920,
@@ -90,21 +85,33 @@
     "hero--press": {
       "x": 4040,
       "y": 2180,
-      "w": 1440,
-      "h": 900,
-      "planned": {
-        "turn": "2011-heroes",
-        "by": null
+      "made": {
+        "turn": "2011-press",
+        "by": {
+          "person": "HyWru9epVgRDWpdWq-xp0Dj4",
+          "agent": true,
+          "by": null
+        },
+        "step": "e22ace85682323f1f3b39349fa1bfb64",
+        "hash": "194f7f33fefa87488df106181901b4c6fc5a0961477b136037bbb749dfa17a5a",
+        "reads": false,
+        "inputs": []
       }
     },
     "hero--slip": {
       "x": 5600,
       "y": 2180,
-      "w": 1440,
-      "h": 900,
-      "planned": {
-        "turn": "2011-heroes",
-        "by": null
+      "made": {
+        "turn": "2011-press",
+        "by": {
+          "person": "HyWru9epVgRDWpdWq-xp0Dj4",
+          "agent": true,
+          "by": null
+        },
+        "step": "1bd2f044fff489a3294592a6e9da5ba3",
+        "hash": "9a4eb29c55aea4cd8bd5c7a4551acc6e883b0385f08e30e622984bebdb19a72c",
+        "reads": false,
+        "inputs": []
       }
     },
     "hero--aperture": {
