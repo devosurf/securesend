@@ -60,12 +60,7 @@
     "round-2": {
       "x": 160,
       "y": 2180,
-      "w": 640,
-      "h": 400,
-      "planned": {
-        "turn": "2011-heroes",
-        "by": null
-      }
+      "w": 640
     },
     "hero--cut": {
       "x": 920,
@@ -110,21 +105,33 @@
     "hero--aperture": {
       "x": 7160,
       "y": 2180,
-      "w": 1440,
-      "h": 900,
-      "planned": {
-        "turn": "2011-heroes",
-        "by": null
+      "made": {
+        "turn": "2011-aperture",
+        "by": {
+          "person": "HyWru9epVgRDWpdWq-xp0Dj4",
+          "agent": true,
+          "by": null
+        },
+        "step": "d09f08579a8850ecdc3daf092d6b191e",
+        "hash": "441909d71b6cd67965ef7c192cf63d03383d4fb7ba46673ac22f748b42d2364c",
+        "reads": false,
+        "inputs": []
       }
     },
     "hero--veil": {
       "x": 8720,
       "y": 2180,
-      "w": 1440,
-      "h": 900,
-      "planned": {
-        "turn": "2011-heroes",
-        "by": null
+      "made": {
+        "turn": "2011-aperture",
+        "by": {
+          "person": "HyWru9epVgRDWpdWq-xp0Dj4",
+          "agent": true,
+          "by": null
+        },
+        "step": "d09f08579a8850ecdc3daf092d6b191e",
+        "hash": "925f32e1750d3430c0312e1da2f570809361b041e2ef245a0b4f82a355e97857",
+        "reads": false,
+        "inputs": []
       }
     },
     "hero--relay": {
